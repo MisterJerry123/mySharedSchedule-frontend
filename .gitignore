@@ -1,0 +1,46 @@
+*.iml
+.kotlin
+.gradle
+**/build/
+xcuserdata
+!src/**/build/
+local.properties
+.idea
+.DS_Store
+captures
+.externalNativeBuild
+.cxx
+*.xcodeproj/*
+!*.xcodeproj/project.pbxproj
+!*.xcodeproj/xcshareddata/
+!*.xcodeproj/project.xcworkspace/
+!*.xcworkspace/contents.xcworkspacedata
+**/xcshareddata/WorkspaceSettings.xcsettings
+node_modules/
+
+# 1. 서명 키 및 인증서 (절대 커밋 금지)
+*.jks
+*.keystore
+*.key
+*.p8
+*.p12
+*.mobileprovision
+
+# 2. API 키 및 환경변수
+.env
+.env.*
+secrets.properties
+
+# 3. Firebase / 백엔드 연동 시 생성되는 설정 파일
+google-services.json
+GoogleService-Info.plist
+
+# 4. OS 및 IDE 임시 파일
+Thumbs.db
+Desktop.ini
+.vscode/
+*.xcuserstate
+DerivedData/
+
+# 5. KMP Web (Wasm / JS) 캐시
+kotlin-js-store/
