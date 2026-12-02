@@ -15,7 +15,7 @@ class FakeStatusRepositoryImpl : StatusRepository {
             name = "테스트",
             role = "개발 팀장",
             status = StatusType.OFFICE,
-            statusMessage = "테스트",
+            statusMessage = "",
             todayTasks = emptyList()
         )
     )

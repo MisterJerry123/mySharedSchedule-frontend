@@ -1,6 +1,11 @@
 package com.misterjerry.mysharedschedule.domain.model
 
-enum class StatusType {
-    OFFICE, FOCUS, MEETING, OUTSIDE, REMOTE, LEAVE, OFF_WORK
-    /*재실, 방해금지, 회의중, 출장, 재택, 휴가, 퇴근*/
+enum class StatusType(val label: String) {
+    OFFICE("재실"),
+    FOCUS("방해 금지"),
+    MEETING("회의 중"),
+    OUTSIDE("출장 중"),
+    REMOTE("재택근무 중"),
+    LEAVE("휴가"),
+    OFF_WORK("퇴근")
 }

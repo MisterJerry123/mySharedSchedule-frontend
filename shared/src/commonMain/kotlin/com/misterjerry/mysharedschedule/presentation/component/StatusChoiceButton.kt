@@ -1,37 +1,60 @@
 package com.misterjerry.mysharedschedule.presentation.component
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.misterjerry.mysharedschedule.domain.model.StatusType
 
 @Composable
-fun StatusChoiceButton(name: String, onClick: () -> Unit,isChose: Boolean) {
-    Box(contentAlignment = Alignment.Center, modifier = Modifier.clickable{onClick()}) {
-        Text(
-            modifier = Modifier
-                .fillMaxWidth()
-                .border(color = Color.Black, width = 1.dp, shape = RoundedCornerShape(16.dp))
-                .padding(10.dp),
-            textAlign = TextAlign.Center,
-            color = if(isChose) Color.Red else Color.Black,
-            text = name,
+fun StatusChoiceButton(name: String, onClick: () -> Unit, isChose: Boolean) {
+    Box(contentAlignment = Alignment.Center, modifier = Modifier.clickable { onClick() }
 
-        )
+        .background(color = if (isChose) Color(247, 243, 252) else Color(255, 255, 255))
+
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().border(
+                color = if (isChose) Color(173, 150, 213) else Color.Black,
+                width = 1.dp,
+                shape = RoundedCornerShape(16.dp)
+            ),
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                modifier = Modifier
+
+                    .padding(10.dp),
+                textAlign = TextAlign.Center,
+                color = Color.Black,
+                text = name,
+
+                )
+            if (isChose) {
+                Icon(
+                    imageVector = Icons.Default.Check,
+                    contentDescription = "선택됨",
+                    tint = Color(191, 144, 253),
+                )
+            }
+
+        }
     }
 
 }
@@ -40,5 +63,5 @@ fun StatusChoiceButton(name: String, onClick: () -> Unit,isChose: Boolean) {
 @Preview(showBackground = true)
 fun StatusChoiceButtonPreview() {
 
-    StatusChoiceButton("테스트", {},true)
+    StatusChoiceButton("테스트123", {}, true)
 }
