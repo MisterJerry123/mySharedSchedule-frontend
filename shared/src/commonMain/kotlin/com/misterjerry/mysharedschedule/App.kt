@@ -5,14 +5,12 @@ import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.misterjerry.mysharedschedule.data.repository.FakeLoginRepositoryImpl
-import com.misterjerry.mysharedschedule.presentation.screen.login.LoginRoot
-import com.misterjerry.mysharedschedule.presentation.screen.login.LoginViewModel
+import com.misterjerry.mysharedschedule.presentation.navigation.AppNavigation
 
 @Composable
 @Preview
 fun App() {
-    Box(modifier = Modifier.safeContentPadding()){
-    LoginRoot(LoginViewModel(FakeLoginRepositoryImpl()))
+    Box(modifier = Modifier.safeContentPadding()) {
+        AppNavigation()
     }
 }

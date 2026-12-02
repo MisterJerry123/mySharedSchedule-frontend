@@ -6,6 +6,8 @@ plugins {
     alias(libs.plugins.androidMultiplatformLibrary)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
+    //직렬화
+    kotlin("plugin.serialization") version "2.4.21"
 }
 
 kotlin {
@@ -63,6 +65,14 @@ kotlin {
 
             //아이콘
             implementation(libs.material.icons.extended)
+
+            //네비게이션
+            implementation(libs.navigation.compose)
+
+            //직렬화
+            implementation(libs.kotlinx.serialization.json)
+
+
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
