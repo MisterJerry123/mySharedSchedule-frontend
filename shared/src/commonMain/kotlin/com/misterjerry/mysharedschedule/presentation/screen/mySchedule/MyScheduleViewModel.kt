@@ -18,7 +18,7 @@ class MyScheduleViewModel(
         viewModelScope.launch {
             repository.observeMyStatus().collect { userStatus ->
                 _state.update { currentState ->
-                    currentState.copy(status = userStatus.status)
+                    currentState.copy(status = userStatus.status, returnMessage = userStatus.statusMessage)
                 }
             }
         }
@@ -28,6 +28,12 @@ class MyScheduleViewModel(
     fun selectStatus(statusType: StatusType) {
         viewModelScope.launch {
             repository.updateStatus(statusType)
+        }
+    }
+
+    fun changeStatusMessage(message:String){
+        viewModelScope.launch {
+            repository.changeStatusMessage(message)
         }
     }
 

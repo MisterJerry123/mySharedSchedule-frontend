@@ -7,4 +7,6 @@ import kotlinx.coroutines.flow.Flow
 interface StatusRepository {
     fun observeMyStatus(): Flow<UserStatus>
     suspend fun updateStatus(status: StatusType)
+
+    suspend fun changeStatusMessage(msg: String)
 }

@@ -9,10 +9,14 @@ fun MyScheduleRoot(
 ) {
     val myScheduleState = viewModel.state.collectAsState()
 
+
     MyScheduleScreen(
         onStatusClick = {
             viewModel.selectStatus(it)
         },
-        selectedStatus = myScheduleState.value.status
+        userState = myScheduleState.value,
+        onChangeText = {
+            viewModel.changeStatusMessage(it)
+        },
     )
 }
