@@ -12,23 +12,28 @@ import kotlinx.coroutines.launch
 class MyScheduleViewModel(
     private val repository: StatusRepository
 ) : ViewModel() {
+    private val _state = MutableStateFlow(MyScheduleState())
+
     init {
         viewModelScope.launch {
-            repository.observeMyStatus().collect{userStatus ->
-                _state.update { currentState->
-                    currentState.copy(status = userStatus.status)
+            repository.observeMyStatus().collect { userStatus ->
+                _state.update { currentState ->
+                    currentState.copy(status = userStatus.status, returnMessage = userStatus.statusMessage)
                 }
             }
         }
     }
-
-    private val _state = MutableStateFlow(MyScheduleState())
     val state = _state.asStateFlow()
-
 
     fun selectStatus(statusType: StatusType) {
         viewModelScope.launch {
             repository.updateStatus(statusType)
+        }
+    }
+
+    fun changeStatusMessage(message:String){
+        viewModelScope.launch {
+            repository.changeStatusMessage(message)
         }
     }
 
