@@ -8,7 +8,8 @@ import androidx.compose.runtime.getValue
 @Composable
 fun LoginRoot(
     viewModel: LoginViewModel,
-    onLoginSucceeded: () -> Unit
+    onLoginSucceeded: () -> Unit,
+    onSignUpButtonClicked:()-> Unit
 ) {
     val state by viewModel.state.collectAsState()
 
@@ -33,5 +34,8 @@ fun LoginRoot(
         onLoginButtonClicked = {
             viewModel.login()
         },
+        onSignUpButtonClicked = {
+            onSignUpButtonClicked()
+        }
     )
 }
