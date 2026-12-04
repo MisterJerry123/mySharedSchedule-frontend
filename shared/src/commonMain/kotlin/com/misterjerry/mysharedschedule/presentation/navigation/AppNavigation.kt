@@ -12,6 +12,7 @@ import com.misterjerry.mysharedschedule.presentation.screen.login.LoginViewModel
 import com.misterjerry.mysharedschedule.presentation.screen.mySchedule.MyScheduleRoot
 import com.misterjerry.mysharedschedule.presentation.screen.mySchedule.MyScheduleViewModel
 import com.misterjerry.mysharedschedule.presentation.screen.signup.SignUpRoot
+import com.misterjerry.mysharedschedule.presentation.screen.signup.SignUpViewModel
 
 @Composable
 fun AppNavigation() {
@@ -32,7 +33,12 @@ fun AppNavigation() {
             MyScheduleRoot(MyScheduleViewModel(FakeStatusRepositoryImpl()))
         }
         composable<Route.SignUp>{
-            SignUpRoot()
+            SignUpRoot(
+                SignUpViewModel(),
+                onSignUpSucceeded = {
+                    navController.navigate(Route.Login)
+                },
+            )
         }
     }
 }
