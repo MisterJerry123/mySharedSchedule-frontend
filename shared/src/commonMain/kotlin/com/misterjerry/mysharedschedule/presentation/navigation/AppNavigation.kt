@@ -7,10 +7,13 @@ import androidx.navigation.compose.rememberNavController
 import com.misterjerry.mysharedschedule.core.network.HttpClientFactory
 import com.misterjerry.mysharedschedule.data.repository.FakeStatusRepositoryImpl
 import com.misterjerry.mysharedschedule.data.repository.RemoteLoginRepositoryImpl
+import com.misterjerry.mysharedschedule.data.repository.RemoteSignUpRepositoryImpl
 import com.misterjerry.mysharedschedule.presentation.screen.login.LoginRoot
 import com.misterjerry.mysharedschedule.presentation.screen.login.LoginViewModel
 import com.misterjerry.mysharedschedule.presentation.screen.mySchedule.MyScheduleRoot
 import com.misterjerry.mysharedschedule.presentation.screen.mySchedule.MyScheduleViewModel
+import com.misterjerry.mysharedschedule.presentation.screen.signup.SignUpRoot
+import com.misterjerry.mysharedschedule.presentation.screen.signup.SignUpViewModel
 
 @Composable
 fun AppNavigation() {
@@ -22,10 +25,21 @@ fun AppNavigation() {
         composable<Route.Login> {
             LoginRoot(LoginViewModel(RemoteLoginRepositoryImpl(HttpClientFactory.create())), onLoginSucceeded = {
                 navController.navigate(Route.MySchedule)
-            })
+            },
+                onSignUpButtonClicked = {
+                    navController.navigate(Route.SignUp)
+                })
         }
         composable<Route.MySchedule> {
             MyScheduleRoot(MyScheduleViewModel(FakeStatusRepositoryImpl()))
+        }
+        composable<Route.SignUp>{
+            SignUpRoot(
+                SignUpViewModel(RemoteSignUpRepositoryImpl(HttpClientFactory.create())),
+                onSignUpSucceeded = {
+                    navController.navigate(Route.Login)
+                },
+            )
         }
     }
 }

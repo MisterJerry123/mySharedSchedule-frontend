@@ -8,4 +8,7 @@ sealed interface Route{
 
     @Serializable
     object MySchedule: Route
+
+    @Serializable
+    object SignUp: Route
 }
