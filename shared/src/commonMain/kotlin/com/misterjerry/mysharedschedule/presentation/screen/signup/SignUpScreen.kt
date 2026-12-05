@@ -19,6 +19,7 @@ fun SignUpScreen(
     state: SignUpState,
     onEmailChanged:(String)->Unit,
     onPasswordChanged:(String)->(Unit),
+    onNameChanged:(String)->(Unit),
     onSignUpButtonClicked:()-> Unit
 ) {
 
@@ -31,6 +32,8 @@ fun SignUpScreen(
         OutlinedTextField(value = state.email, onValueChange = { onEmailChanged(it) })
         Text("비밀번호")
         OutlinedTextField(value = state.password, onValueChange = { onPasswordChanged(it) })
+        Text("이름")
+        OutlinedTextField(value = state.name, onValueChange = { onNameChanged(it) })
         Spacer(modifier = Modifier.height(10.dp))
         Button(onClick = { onSignUpButtonClicked() }){
             Text("회원가입")
@@ -45,7 +48,8 @@ fun SignUpScreenPreview() {
         state = SignUpState(),
         onEmailChanged = {},
         onPasswordChanged = {},
-        onSignUpButtonClicked = {}
+        onSignUpButtonClicked = {},
+        onNameChanged = {},
     )
 
 }

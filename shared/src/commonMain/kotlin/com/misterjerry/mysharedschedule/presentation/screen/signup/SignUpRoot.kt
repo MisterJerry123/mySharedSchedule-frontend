@@ -1,16 +1,29 @@
 package com.misterjerry.mysharedschedule.presentation.screen.signup
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 
 @Composable
 fun SignUpRoot(
     viewModel: SignUpViewModel,
-    onSignUpSucceeded:()-> Unit
-){
-    val state = viewModel.state.collectAsState()
+    onSignUpSucceeded: () -> Unit
+) {
+    val state by viewModel.state.collectAsState()
+
+    LaunchedEffect(viewModel.event) {
+        viewModel.event.collect {
+            when (it) {
+                is SignUpEvent.SignUpSuccess -> {
+                    onSignUpSucceeded()
+                }
+            }
+        }
+    }
+
     SignUpScreen(
-        state = state.value,
+        state = state,
         onEmailChanged = {
             viewModel.onChangeEmail(it)
         },
@@ -18,7 +31,10 @@ fun SignUpRoot(
             viewModel.onChangePassword(it)
         },
         onSignUpButtonClicked = {
-            onSignUpSucceeded() //TODO 로그인 성공 실패에 따라 분기할 것
+            viewModel.signUp()
+        },
+        onNameChanged = {
+            viewModel.onChangeName(it)
         }
     )
 }

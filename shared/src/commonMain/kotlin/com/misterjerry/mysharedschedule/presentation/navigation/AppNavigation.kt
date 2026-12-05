@@ -7,6 +7,7 @@ import androidx.navigation.compose.rememberNavController
 import com.misterjerry.mysharedschedule.core.network.HttpClientFactory
 import com.misterjerry.mysharedschedule.data.repository.FakeStatusRepositoryImpl
 import com.misterjerry.mysharedschedule.data.repository.RemoteLoginRepositoryImpl
+import com.misterjerry.mysharedschedule.data.repository.RemoteSignUpRepositoryImpl
 import com.misterjerry.mysharedschedule.presentation.screen.login.LoginRoot
 import com.misterjerry.mysharedschedule.presentation.screen.login.LoginViewModel
 import com.misterjerry.mysharedschedule.presentation.screen.mySchedule.MyScheduleRoot
@@ -34,7 +35,7 @@ fun AppNavigation() {
         }
         composable<Route.SignUp>{
             SignUpRoot(
-                SignUpViewModel(),
+                SignUpViewModel(RemoteSignUpRepositoryImpl(HttpClientFactory.create())),
                 onSignUpSucceeded = {
                     navController.navigate(Route.Login)
                 },
