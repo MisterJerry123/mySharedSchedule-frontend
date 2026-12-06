@@ -15,24 +15,35 @@ class MyScheduleViewModel(
 ) : ViewModel() {
     private val _state = MutableStateFlow(MyScheduleState())
 
+    //    init {
+//        viewModelScope.launch {
+//            repository.observeMyStatus().collect { userStatus ->
+//                _state.update { currentState ->
+//                    currentState.copy(
+//                        status = userStatus.status,
+//                        returnMessage = userStatus.statusMessage
+//                    )
+//                }
+//            }
+//        }
+//    }
     init {
         viewModelScope.launch {
-            repository.observeMyStatus().collect { userStatus ->
-                _state.update { currentState ->
-                    currentState.copy(status = userStatus.status, returnMessage = userStatus.statusMessage)
-                }
-            }
+            val response = repository.getMyStatus(1)
+            _state.update { it.copy(status = response) }
         }
     }
+
     val state = _state.asStateFlow()
 
     fun selectStatus(statusType: StatusType) {
         viewModelScope.launch {
-            repository.updateStatus(ChangeStatusRequest(1,statusType))
+            repository.updateStatus(ChangeStatusRequest(1, statusType))
+            _state.update { it.copy(status = statusType) }
         }
     }
 
-    fun changeStatusMessage(message:String){
+    fun changeStatusMessage(message: String) {
         viewModelScope.launch {
             repository.changeStatusMessage(message)
         }

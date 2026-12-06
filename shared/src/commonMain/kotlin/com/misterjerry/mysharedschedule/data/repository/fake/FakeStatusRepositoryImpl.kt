@@ -21,12 +21,16 @@ class FakeStatusRepositoryImpl : StatusRepository {
         )
     )
 
-    override fun observeMyStatus(): Flow<UserStatus> {
-        return myStatus.asStateFlow()
-    }
+//    override fun observeMyStatus(): Flow<UserStatus> {
+//        return myStatus.asStateFlow()
+//    }
 
     override suspend fun updateStatus(changeStatusRequest: ChangeStatusRequest) {
         myStatus.value = myStatus.value.copy(status = changeStatusRequest.status)
+    }
+
+    override suspend fun getMyStatus(userId: Long): StatusType {
+        return myStatus.value.status
     }
 
     override suspend fun changeStatusMessage(msg: String) {
