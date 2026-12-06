@@ -5,9 +5,9 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.misterjerry.mysharedschedule.core.network.HttpClientFactory
-import com.misterjerry.mysharedschedule.data.repository.RemoteLoginRepositoryImpl
-import com.misterjerry.mysharedschedule.data.repository.RemoteSignUpRepositoryImpl
-import com.misterjerry.mysharedschedule.data.repository.RemoteStatusRepositoryImpl
+import com.misterjerry.mysharedschedule.data.repository.remote.RemoteLoginRepositoryImpl
+import com.misterjerry.mysharedschedule.data.repository.remote.RemoteSignUpRepositoryImpl
+import com.misterjerry.mysharedschedule.data.repository.remote.RemoteStatusRepositoryImpl
 import com.misterjerry.mysharedschedule.presentation.screen.login.LoginRoot
 import com.misterjerry.mysharedschedule.presentation.screen.login.LoginViewModel
 import com.misterjerry.mysharedschedule.presentation.screen.mySchedule.MyScheduleRoot

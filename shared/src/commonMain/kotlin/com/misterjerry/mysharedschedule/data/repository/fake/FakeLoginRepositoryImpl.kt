@@ -1,4 +1,4 @@
-package com.misterjerry.mysharedschedule.data.repository
+package com.misterjerry.mysharedschedule.data.repository.fake
 
 import com.misterjerry.mysharedschedule.domain.repository.LoginRepository
 
