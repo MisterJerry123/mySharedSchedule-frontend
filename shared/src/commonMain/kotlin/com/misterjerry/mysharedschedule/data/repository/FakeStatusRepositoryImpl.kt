@@ -1,5 +1,6 @@
 package com.misterjerry.mysharedschedule.data.repository
 
+import com.misterjerry.mysharedschedule.data.dto.ChangeStatusRequest
 import com.misterjerry.mysharedschedule.domain.model.StatusType
 import com.misterjerry.mysharedschedule.domain.model.UserStatus
 import com.misterjerry.mysharedschedule.domain.repository.StatusRepository
@@ -24,8 +25,8 @@ class FakeStatusRepositoryImpl : StatusRepository {
         return myStatus.asStateFlow()
     }
 
-    override suspend fun updateStatus(status: StatusType) {
-        myStatus.value = myStatus.value.copy(status = status)
+    override suspend fun updateStatus(changeStatusRequest: ChangeStatusRequest) {
+        myStatus.value = myStatus.value.copy(status = changeStatusRequest.status)
     }
 
     override suspend fun changeStatusMessage(msg: String) {

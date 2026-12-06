@@ -2,6 +2,7 @@ package com.misterjerry.mysharedschedule.presentation.screen.mySchedule
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.misterjerry.mysharedschedule.data.dto.ChangeStatusRequest
 import com.misterjerry.mysharedschedule.domain.model.StatusType
 import com.misterjerry.mysharedschedule.domain.repository.StatusRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -27,7 +28,7 @@ class MyScheduleViewModel(
 
     fun selectStatus(statusType: StatusType) {
         viewModelScope.launch {
-            repository.updateStatus(statusType)
+            repository.updateStatus(ChangeStatusRequest(1,statusType))
         }
     }
 
