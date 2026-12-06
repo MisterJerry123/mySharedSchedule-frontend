@@ -79,6 +79,11 @@ kotlin {
             implementation(ktorLibs.serialization.kotlinx.json)
             implementation(libs.kotlinx.coroutines.core)
             implementation(ktorLibs.client.logging)
+
+            //DataStore
+            implementation(libs.androidx.datastore.core)
+            implementation(libs.androidx.datastore.preferences.core)
+
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

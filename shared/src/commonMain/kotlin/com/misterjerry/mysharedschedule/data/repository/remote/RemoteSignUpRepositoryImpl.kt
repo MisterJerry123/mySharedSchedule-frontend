@@ -1,4 +1,4 @@
-package com.misterjerry.mysharedschedule.data.repository
+package com.misterjerry.mysharedschedule.data.repository.remote
 
 import com.misterjerry.mysharedschedule.data.dto.SignUpRequest
 import com.misterjerry.mysharedschedule.domain.repository.SignUpRepository

@@ -1,4 +1,4 @@
-package com.misterjerry.mysharedschedule.data.repository
+package com.misterjerry.mysharedschedule.data.repository.remote
 
 import com.misterjerry.mysharedschedule.data.dto.LoginRequest
 import com.misterjerry.mysharedschedule.domain.repository.LoginRepository
@@ -14,18 +14,13 @@ class RemoteLoginRepositoryImpl(
     override suspend fun login(
         email: String,
         password: String
-    ): Result<Unit> {
+    ): Result<Long> {
         return try {
-            val response: Boolean = client.post("/api/users/login") {
+            val response: Long = client.post("/api/users/login") {
                 setBody(LoginRequest(email, password))
             }.body()
-            if(response){
-                Result.success(Unit)
-            }
-            else{
-                Result.failure(IllegalArgumentException("아이디나 비밀번호를 확인하세요"))
-            }
-        }catch (e: Exception){
+            Result.success(response)
+        } catch (e: Exception) {
             Result.failure(e)
         }
     }
